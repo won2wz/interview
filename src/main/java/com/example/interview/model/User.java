@@ -12,6 +12,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+    private String preferredUsageTimeSlot;
 
     @ManyToMany
     @JoinTable(
@@ -44,5 +45,13 @@ public class User {
 
     public void setAppliances(Set<HomeAppliance> appliances) {
         this.appliances = appliances;
+    }
+
+    public String getPreferredUsageTimeSlot() {
+        return preferredUsageTimeSlot;
+    }
+
+    public void setPreferredUsageTimeSlot(String preferredUsageTimeSlot) {
+        this.preferredUsageTimeSlot = preferredUsageTimeSlot;
     }
 }

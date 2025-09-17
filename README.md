@@ -25,8 +25,8 @@ A simple Spring Boot REST API for managing users and home appliances.
 ## API Documentation
 
 Once the application is running, you can access the Swagger UI at:
-- [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 
+- [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 
 ## Database
 

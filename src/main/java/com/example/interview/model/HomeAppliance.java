@@ -2,6 +2,7 @@ package com.example.interview.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -11,6 +12,12 @@ public class HomeAppliance {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+
+    private LocalDateTime lastUsedTimestamp;
+    private Integer usageFrequency;
+
+    @Enumerated(EnumType.STRING)
+    private OperationalStatus operationalStatus;
 
     @ManyToMany(mappedBy = "appliances")
     private Set<User> users = new HashSet<>();
@@ -34,5 +41,29 @@ public class HomeAppliance {
 
     public Set<User> getUsers() {
         return users;
+    }
+
+    public LocalDateTime getLastUsedTimestamp() {
+        return lastUsedTimestamp;
+    }
+
+    public void setLastUsedTimestamp(LocalDateTime lastUsedTimestamp) {
+        this.lastUsedTimestamp = lastUsedTimestamp;
+    }
+
+    public Integer getUsageFrequency() {
+        return usageFrequency;
+    }
+
+    public void setUsageFrequency(Integer usageFrequency) {
+        this.usageFrequency = usageFrequency;
+    }
+
+    public OperationalStatus getOperationalStatus() {
+        return operationalStatus;
+    }
+
+    public void setOperationalStatus(OperationalStatus operationalStatus) {
+        this.operationalStatus = operationalStatus;
     }
 }
