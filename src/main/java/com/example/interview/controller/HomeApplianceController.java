@@ -1,12 +1,13 @@
 package com.example.interview.controller;
 
-import com.example.interview.dto.HomeApplianceDto;
 import com.example.interview.dto.CreateHomeApplianceDto;
+import com.example.interview.dto.HomeApplianceDto;
 import com.example.interview.model.HomeAppliance;
 import com.example.interview.model.User;
 import com.example.interview.service.HomeApplianceService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -37,8 +38,6 @@ public class HomeApplianceController {
     public HomeApplianceDto createAppliance(@RequestBody CreateHomeApplianceDto dto) {
         HomeAppliance appliance = new HomeAppliance();
         appliance.setName(dto.getName());
-        appliance.setEnergyConsumptionPerHour(dto.getEnergyConsumptionPerHour());
-        appliance.setAverageHoursPerDay(dto.getAverageHoursPerDay());
         return toDto(applianceService.saveApplianceWithUsers(appliance, dto.getUserIds()));
     }
 
@@ -57,8 +56,6 @@ public class HomeApplianceController {
         HomeApplianceDto dto = new HomeApplianceDto();
         dto.setId(appliance.getId());
         dto.setName(appliance.getName());
-        dto.setEnergyConsumptionPerHour(appliance.getEnergyConsumptionPerHour());
-        dto.setAverageHoursPerDay(appliance.getAverageHoursPerDay());
         Set<Long> userIds = appliance.getUsers().stream().map(User::getId).collect(Collectors.toSet());
         dto.setUserIds(userIds);
         return dto;

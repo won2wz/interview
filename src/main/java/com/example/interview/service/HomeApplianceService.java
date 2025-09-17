@@ -5,6 +5,7 @@ import com.example.interview.model.User;
 import com.example.interview.repository.HomeApplianceRepository;
 import com.example.interview.repository.UserRepository;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
